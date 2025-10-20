@@ -1,5 +1,6 @@
 package com.pi.MapWebService.Service;
 
+import com.pi.MapWebService.Exceptions.ItemNotFoundException;
 import com.pi.MapWebService.Model.City;
 import com.pi.MapWebService.Model.Shop;
 import com.pi.MapWebService.Repository.CityRepository;
@@ -26,14 +27,14 @@ public class MapService {
     //return list of shops located in a given city or throws exception if city not found
     public List<Shop> getShopsByCity(String cityName) {
         City city = cityRepository.findByCityName(cityName)
-                .orElseThrow(() -> new RuntimeException("City not found"));
+                .orElseThrow(() -> new ItemNotFoundException("City: [" + cityName + "] not found"));
 
         return shopRepository.findByCity(city);
     }
 
     public Optional<Shop> getShopByID(String shopID) {
         Shop shop = shopRepository.findById(shopID)
-                .orElseThrow(() -> new RuntimeException("Shop not found"));
+                .orElseThrow(() -> new ItemNotFoundException("Shop: [" + shopID + "] not found"));
 
         return shopRepository.findById(shopID);
     }
