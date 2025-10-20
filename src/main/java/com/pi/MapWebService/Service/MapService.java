@@ -23,8 +23,8 @@ public class MapService {
     public List<City> getAllCities() { return cityRepository.findAll();}
 
     //return list of shops located in a given city or throws exception if city not found
-    public List<Shop> getShopsByCity(String cityId) {
-        City city = cityRepository.findById(cityId)
+    public List<Shop> getShopsByCity(String cityName) {
+        City city = cityRepository.findByCityName(cityName)
                 .orElseThrow(() -> new RuntimeException("City not found"));
 
         return shopRepository.findByCity(city);
