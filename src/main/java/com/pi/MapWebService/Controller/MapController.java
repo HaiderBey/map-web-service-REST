@@ -8,6 +8,7 @@ import jakarta.ws.rs.core.MediaType;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Optional;
 
 @Path("/map")
 @Produces(MediaType.APPLICATION_JSON)
@@ -33,4 +34,9 @@ public class MapController {
         return mapService.getShopsByCity(cityName);
     }
 
+    @GET
+    @Path("/shops/{id}")
+    public Optional<Shop> getShopByID(@PathParam("id") String shopID){
+        return mapService.getShopByID(shopID);
+    }
 }

@@ -7,6 +7,7 @@ import com.pi.MapWebService.Repository.ShopRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class MapService {
@@ -28,6 +29,12 @@ public class MapService {
                 .orElseThrow(() -> new RuntimeException("City not found"));
 
         return shopRepository.findByCity(city);
+    }
 
+    public Optional<Shop> getShopByID(String shopID) {
+        Shop shop = shopRepository.findById(shopID)
+                .orElseThrow(() -> new RuntimeException("Shop not found"));
+
+        return shopRepository.findById(shopID);
     }
 }
