@@ -1,0 +1,33 @@
+package com.pi.MapWebService.Service;
+
+import com.pi.MapWebService.Model.City;
+import com.pi.MapWebService.Model.Shop;
+import com.pi.MapWebService.Repository.CityRepository;
+import com.pi.MapWebService.Repository.ShopRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class MapService {
+
+    private final ShopRepository shopRepository;
+    private final CityRepository cityRepository;
+
+    public MapService(CityRepository cityRepository, ShopRepository shopRepository) {
+        this.cityRepository = cityRepository;
+        this.shopRepository = shopRepository;
+    }
+
+    //return list of all cities
+    public List<City> getAllCities() { return cityRepository.findAll();}
+
+    //return list of shops located in a given city or throws exception if city not found
+    public List<Shop> getShopsByCity(String cityId) {
+        City city = cityRepository.findById(cityId)
+                .orElseThrow(() -> new RuntimeException("City not found"));
+
+        return shopRepository.findByCity(city);
+
+    }
+}
